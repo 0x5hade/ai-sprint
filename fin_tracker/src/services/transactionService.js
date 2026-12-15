@@ -1,4 +1,4 @@
-import { supabase } from "../supabaseClient";
+import { supabase } from "./supabaseClient";
 
 export async function getTransactions() {
 	const { data, error } = await supabase
