@@ -28,14 +28,18 @@ export async function getProfile() {
 
 export async function saveProfile(values) {
 	const user = await getCurrentUser();
-	const { error } = await supabase.from("profiles").upsert({
-		id: user.id,
-		full_name: values.full_name.trim(),
-		currency: values.currency,
-		updated_at: new Date().toISOString(),
-	});
+	const { data, error } = await supabase
+		.from("profiles")
+		.update({
+			full_name: values.full_name.trim(),
+			currency: values.currency,
+			updated_at: new Date().toISOString(),
+		})
+		.eq("id", user.id)
+		.select("id");
 
 	if (error) throw error;
+	if (data.length === 0) throw new Error("Profile not found.");
 }
 
 export async function updatePassword(currentPassword, newPassword) {
