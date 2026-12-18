@@ -5,7 +5,7 @@ import Dashboard from "./pages/Dashboard";
 import Transactions from "./pages/Transactions";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
-//import Analytics from './pages/Analytics';
+import Analytics from './pages/Analytics';
 import Categories from "./pages/Categories";
 import Budgets from "./pages/Budgets";
 
@@ -25,7 +25,7 @@ function App() {
             <Route path="/transactions" element={<Transactions />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/settings" element={<Settings />} />
-            {/* <Route path="/analytics" element={<Analytics />} /> */}
+            <Route path="/analytics" element={<Analytics />} />
             <Route path="/categories" element={<Categories />} />
             <Route path="/budgets" element={<Budgets />} />
             {/* teammates' pages go here, one line each ^*/}
