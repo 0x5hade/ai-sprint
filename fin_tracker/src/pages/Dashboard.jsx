@@ -6,7 +6,7 @@ import {
   MonthlyExpensesChart,
   RecentTransactions,
 } from '../components/DashboardWidgets';
-import { fetchDashboardData } from '../Service/dashboardService';
+import { fetchDashboardData } from '../services/dashboardService';
 import {
   getTotalIncome,
   getTotalExpenses,
