@@ -1,4 +1,4 @@
-import { formatCurrency } from '../utils/financeUtils';
+import { formatCurrency } from '../../utils/financeUtils';
 
 function StatCard({ title, value, icon, variant = 'primary' }) {
   return (

@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import Navbar from '../components/Dashboard/Navbar';
+import Footer from '../components/Dashboard/Footer';
 
 // Wraps every authenticated page. Pages render inside <Outlet />.
 function MainLayout() {

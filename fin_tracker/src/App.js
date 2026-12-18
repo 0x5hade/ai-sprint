@@ -1,9 +1,12 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout';
-import ProtectedRoute from './components/ProtectedRoute';
+import ProtectedRoute from './components/Dashboard/ProtectedRoute';
 import Dashboard from './pages/Dashboard';
 import Transactions from './pages/Transactions';
-import Analytics from './pages/analytics';
+//import Analytics from './pages/Analytics';
+//import Transactions from './pages/Transactions';
+//import Categories from './pages/Categories';
+//import Budgets from './pages/Budgets';
 
 function App() {
   return (
@@ -19,8 +22,11 @@ function App() {
           <Route element={<MainLayout />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/transactions" element={<Transactions />} />
-            <Route path="/analytics" element={<Analytics />} />
-            {/* teammates' pages go here, one line each */}
+            {/* <Route path="/analytics" element={<Analytics />} /> */}
+            {/* <Route path="/transactions" element={<Transactions />} />*/}
+            {/* <Route path="/categories" element={<Categories />} />*/}
+            {/* <Route path="/budgets" element={<Budgets />} />*/}
+            {/* teammates' pages go here, one line each ^*/}
           </Route>
         </Route>
 

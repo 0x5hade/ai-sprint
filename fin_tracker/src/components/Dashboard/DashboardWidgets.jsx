@@ -9,7 +9,7 @@ import {
   CartesianGrid,
   ResponsiveContainer,
 } from 'recharts';
-import { formatCurrency } from '../utils/financeUtils';
+import { formatCurrency } from '../../utils/financeUtils';
 
 // ---------- Shared card wrapper for the three widgets below ----------
 

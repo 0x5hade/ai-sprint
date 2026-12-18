@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import StatCard from '../components/StatCard';
-import LoadingSpinner from '../components/LoadingSpinner';
+import StatCard from '../components/Dashboard/StatCard';
+import LoadingSpinner from '../components/Dashboard/LoadingSpinner';
 import {
   MonthlySummary,
   MonthlyExpensesChart,
   RecentTransactions,
-} from '../components/DashboardWidgets';
+} from '../components/Dashboard/DashboardWidgets';
 import { fetchDashboardData } from '../services/dashboardService';
 import {
   getTotalIncome,
