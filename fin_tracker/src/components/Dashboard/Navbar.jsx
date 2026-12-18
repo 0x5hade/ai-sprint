@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { to: '/budgets', label: 'Budgets', icon: 'bi-piggy-bank' },
   { to: '/analytics', label: 'Analytics', icon: 'bi-graph-up' },
   { to: '/profile', label: 'Profile', icon: 'bi-person-circle' },
+  { to: '/settings', label: 'Settings', icon: 'bi-gear' },
 ];
 
 function Navbar() {
