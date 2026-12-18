@@ -8,16 +8,19 @@ import Settings from "./pages/Settings";
 import Analytics from "./pages/Analytics";
 import Categories from "./pages/Categories";
 import Budgets from "./pages/Budgets";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import PublicRoute from "./components/auth/PublicRoute";
 
 function App() {
 	return (
 		<BrowserRouter>
 			<Routes>
 				{/* Placeholder until Member 1's Login page exists */}
-				<Route
-					path="/login"
-					element={<div className="container py-5">Login page coming soon</div>}
-				/>
+				<Route element={<PublicRoute />}>
+					<Route path="/login" element={<Login />} />
+					<Route path="/register" element={<Register />} />
+				</Route>
 
 				<Route element={<ProtectedRoute />}>
 					<Route element={<MainLayout />}>
