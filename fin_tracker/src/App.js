@@ -3,6 +3,8 @@ import MainLayout from './layouts/MainLayout';
 import ProtectedRoute from './components/Dashboard/ProtectedRoute';
 import Dashboard from './pages/Dashboard';
 import Transactions from './pages/Transactions';
+import Profile from './pages/Profile';
+import Settings from './pages/Settings';
 //import Analytics from './pages/Analytics';
 //import Transactions from './pages/Transactions';
 //import Categories from './pages/Categories';
@@ -22,6 +24,8 @@ function App() {
           <Route element={<MainLayout />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/transactions" element={<Transactions />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/settings" element={<Settings />} />
             {/* <Route path="/analytics" element={<Analytics />} /> */}
             {/* <Route path="/transactions" element={<Transactions />} />*/}
             {/* <Route path="/categories" element={<Categories />} />*/}
