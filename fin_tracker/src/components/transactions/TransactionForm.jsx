@@ -25,12 +25,14 @@ function TransactionForm({ categories, transaction, onSubmit, onCancel }) {
 
 	const handleChange = (e) => {
 		const { name, value } = e.target;
-		setForm((prev) => ({
-			...prev,
-			[name]: value,
+		setForm((prev) => {
+			const next = { ...prev, [name]: value };
+
 			// a category belongs to one type, so clear it when the type changes
-			...(name === "type" && { category_id: "" }),
-		}));
+			if (name === "type") next.category_id = "";
+
+			return next;
+		});
 	};
 
 	const handleSubmit = async (e) => {
@@ -44,7 +46,7 @@ function TransactionForm({ categories, transaction, onSubmit, onCancel }) {
 		setSaving(true);
 		setError("");
 		try {
-			await onSubmit({ ...form, amount, description: form.description.trim() });
+			await onSubmit({ ...form, amount: amount, description: form.description.trim() });
 		} catch (err) {
 			setError(err.message);
 			setSaving(false);
@@ -54,7 +56,7 @@ function TransactionForm({ categories, transaction, onSubmit, onCancel }) {
 	return (
 		<form className="card shadow-sm border-0 rounded-3 mb-4" onSubmit={handleSubmit}>
 			<div className="card-body">
-				{error && <div className="alert alert-danger">{error}</div>}
+				{error ? <div className="alert alert-danger">{error}</div> : null}
 				<div className="row g-3">
 					<div className="col-md-3">
 						<label className="form-label" htmlFor="type">
@@ -84,9 +86,9 @@ function TransactionForm({ categories, transaction, onSubmit, onCancel }) {
 							<option value="">Choose...</option>
 							{categories
 								.filter((c) => c.type === form.type)
-								.map((c) => (
-									<option key={c.id} value={c.id}>
-										{c.name}
+								.map((cat) => (
+									<option key={cat.id} value={cat.id}>
+										{cat.name}
 									</option>
 								))}
 						</select>
@@ -99,8 +101,6 @@ function TransactionForm({ categories, transaction, onSubmit, onCancel }) {
 							id="amount"
 							name="amount"
 							type="number"
-							min="0.01"
-							step="0.01"
 							className="form-control"
 							value={form.amount}
 							onChange={handleChange}
