@@ -1,9 +1,9 @@
 
 
 import { useCallback, useEffect, useState } from 'react';
-import PageHeader from '../components/PageHeader';
-import LoadingSpinner from '../components/LoadingSpinner';
-import ConfirmModal from '../components/ConfirmModal';
+import PageHeader from '../components/Dashboard/PageHeader';
+import LoadingSpinner from '../components/Dashboard/LoadingSpinner';
+import ConfirmModal from '../components/Dashboard/ConfirmModal';
 import {
   getCategories,
   createCategory,
