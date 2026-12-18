@@ -16,7 +16,6 @@ export async function getCategories() {
 		.from("categories")
 		.select("id, name, type")
 		.order("name");
-	console.log(data);
 
 	if (error) throw error;
 	return data;
