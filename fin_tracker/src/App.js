@@ -1,23 +1,39 @@
-import { useEffect, useState } from "react";
-import { supabase } from "./services/supabaseClient";
-import Transactions from "./pages/Transactions";
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import MainLayout from './layouts/MainLayout';
+import ProtectedRoute from './components/Dashboard/ProtectedRoute';
+import Dashboard from './pages/Dashboard';
+import Transactions from './pages/Transactions';
+//import Analytics from './pages/Analytics';
+//import Transactions from './pages/Transactions';
+//import Categories from './pages/Categories';
+//import Budgets from './pages/Budgets';
 
 function App() {
-	const [ready, setReady] = useState(false);
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Placeholder until Member 1's Login page exists */}
+        <Route
+          path="/login"
+          element={<div className="container py-5">Login page coming soon</div>}
+        />
 
-	useEffect(() => {
-		supabase.auth
-			.signInWithPassword({
-				email: process.env.REACT_APP_TEST_EMAIL,
-				password: process.env.REACT_APP_TEST_PASSWORD,
-			})
-			.then(({ error }) => {
-				if (error) console.error(error.message);
-				setReady(true);
-			});
-	}, []);
+        <Route element={<ProtectedRoute />}>
+          <Route element={<MainLayout />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/transactions" element={<Transactions />} />
+            {/* <Route path="/analytics" element={<Analytics />} /> */}
+            {/* <Route path="/transactions" element={<Transactions />} />*/}
+            {/* <Route path="/categories" element={<Categories />} />*/}
+            {/* <Route path="/budgets" element={<Budgets />} />*/}
+            {/* teammates' pages go here, one line each ^*/}
+          </Route>
+        </Route>
 
-	return ready ? <Transactions /> : null;
+        <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
 export default App;
