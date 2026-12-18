@@ -3,6 +3,7 @@ import DeleteTransactionModal from "../components/transactions/DeleteTransaction
 import TransactionFilters, { emptyFilters } from "../components/transactions/TransactionFilters";
 import TransactionForm from "../components/transactions/TransactionForm";
 import TransactionTable from "../components/transactions/TransactionTable";
+import LoadingSpinner from "../components/Dashboard/LoadingSpinner";
 import {
 	addTransaction,
 	deleteTransaction,
@@ -99,7 +100,7 @@ function Transactions() {
 				</button>
 			</div>
 
-			{(showForm || editing) && (
+			{showForm || editing ? (
 				<TransactionForm
 					key={editing ? editing.id : "new"}
 					categories={categories}
@@ -107,7 +108,7 @@ function Transactions() {
 					onSubmit={handleSave}
 					onCancel={closeForm}
 				/>
-			)}
+			) : null}
 
 			<TransactionFilters
 				filters={filters}
@@ -116,14 +117,10 @@ function Transactions() {
 				onClear={() => setFilters(emptyFilters)}
 			/>
 
-			{error && <div className="alert alert-danger">{error}</div>}
+			{error ? <div className="alert alert-danger">{error}</div> : null}
 
 			{loading ? (
-				<div className="text-center py-5">
-					<div className="spinner-border text-primary" role="status">
-						<span className="visually-hidden">Loading...</span>
-					</div>
-				</div>
+				<LoadingSpinner />
 			) : (
 				<TransactionTable
 					transactions={filtered}
@@ -135,13 +132,13 @@ function Transactions() {
 				/>
 			)}
 
-			{deleting && (
+			{deleting ? (
 				<DeleteTransactionModal
 					transaction={deleting}
 					onConfirm={handleDelete}
 					onCancel={() => setDeleting(null)}
 				/>
-			)}
+			) : null}
 		</div>
 	);
 }
